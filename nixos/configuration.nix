@@ -67,6 +67,8 @@
     };
   };
 
+  services.tailscale.enable = true;
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.ms = {
     isNormalUser = true;
@@ -82,6 +84,11 @@
 
   programs.mango.enable = true;
   programs.fish.enable = true;
+  # installs neovim and sets EDITOR/VISUAL=nvim (overrides the nano default)
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+  };
   # needed for expo dev work
   programs.nix-ld.enable = true;
 
@@ -90,7 +97,6 @@
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
-    neovim
     git
     wezterm
     greetd

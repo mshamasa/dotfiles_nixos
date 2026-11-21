@@ -18,6 +18,12 @@
       # shows all workspaces
       tag_rule = map (id: "id:${toString id},no_hide:1") (builtins.genList (i: i + 1) 9);
 
+      window_rule = [
+        # FFXI (launched through xiloader) runs its game loop off frame
+        # callbacks, so it freezes on a hidden workspace unless kept rendering
+        "force_render:1,app_id:^xiloader\\.exe$"
+      ];
+
       bind = [
         # rofi
         "SUPER,Space,spawn,rofi -show drun"
