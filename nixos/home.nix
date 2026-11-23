@@ -9,6 +9,7 @@
     ./yazi.nix
     ./mpv.nix
     ./imv.nix
+    ./obs.nix
   ];
 
   home.username = "ms";
