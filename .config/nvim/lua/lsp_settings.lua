@@ -1,8 +1,6 @@
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
 
-local util = require("lspconfig.util")
-
 -- disable inline error
 vim.diagnostic.config({
 	virtual_text = false,
@@ -16,7 +14,7 @@ vim.o.updatetime = 250
 vim.api.nvim_create_autocmd("CursorHold", {
 	pattern = "*",
 	callback = function()
-		vim.diagnostic.open_float(nil, {
+		vim.diagnostic.open_float({
 			focusable = false,
 			border = "rounded",
 			source = "if_many",
@@ -29,17 +27,20 @@ vim.api.nvim_create_autocmd("CursorHold", {
 -- after the language server attaches to the current buffer
 local on_attach = function(client, bufnr)
 	-- Enable completion triggered by <c-x><c-o>
-	vim.api.nvim_buf_set_option(bufnr, "omnifunc", "v:lua.vim.lsp.omnifunc")
+	vim.bo[bufnr].omnifunc = "v:lua.vim.lsp.omnifunc"
 
 	-- Mappings.
 	-- See `:help vim.lsp.*` for documentation on any of the below functions
-	local bufopts = { noremap = true, silent = true, buffer = bufnr }
+	local bufopts = { silent = true, buffer = bufnr }
 	vim.keymap.set("n", "gD", vim.lsp.buf.declaration, bufopts)
 	vim.keymap.set("n", "gd", vim.lsp.buf.definition, bufopts)
 	vim.keymap.set("n", "K", vim.lsp.buf.hover, bufopts)
 	vim.keymap.set("n", "gi", vim.lsp.buf.implementation, bufopts)
 	vim.keymap.set("n", "<C-k>", vim.lsp.buf.signature_help, bufopts)
-	vim.keymap.set("n", "<leader>df", vim.diagnostic.goto_next, bufopts)
+	-- next diagnostic; the CursorHold autocmd above shows it
+	vim.keymap.set("n", "<leader>df", function()
+		vim.diagnostic.jump({ count = 1 })
+	end, bufopts)
 	-- vim.keymap.set('n', '<space>wa', vim.lsp.buf.add_workspace_folder, bufopts)
 	-- vim.keymap.set('n', '<space>wr', vim.lsp.buf.remove_workspace_folder, bufopts)
 	-- vim.keymap.set('n', '<space>wl', function()
@@ -87,9 +88,7 @@ vim.lsp.config("rust_analyzer", {
 })
 vim.lsp.enable("rust_analyzer")
 
-vim.lsp.config("biome", {
-	root_dir = util.root_pattern("biome.json"),
-})
+-- lspconfig's default only starts biome for files under a biome.json / biome.jsonc
 vim.lsp.enable("biome")
 
 vim.lsp.config("nil_ls", {
@@ -105,3 +104,10 @@ vim.lsp.config("gopls", {
 })
 
 vim.lsp.enable("gopls")
+
+vim.lsp.config("zls", {
+	capabilities = capabilities,
+	on_attach = on_attach,
+})
+
+vim.lsp.enable("zls")

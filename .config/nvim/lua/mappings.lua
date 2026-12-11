@@ -43,13 +43,13 @@ end)
 
 -- diagnostics
 map("n", "<leader>e", function()
-	vim.diagnostic.open_float(0, { scope = "line" })
+	vim.diagnostic.open_float({ scope = "line" })
 end)
 
 -- trouble
-map("n", "<leader>xx", "<cmd>TroubleToggle<cr>")
-map("n", "<leader>xw", "<cmd>TroubleToggle workspace_diagnostics<cr>")
-map("n", "<leader>xd", "<cmd>TroubleToggle document_diagnostics<cr>")
-map("n", "<leader>xq", "<cmd>TroubleToggle quickfix<cr>")
-map("n", "<leader>xl", "<cmd>TroubleToggle loclist<cr>")
-map("n", "gR", "<cmd>TroubleToggle lsp_references<cr>")
+map("n", "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>")
+map("n", "<leader>xw", "<cmd>Trouble diagnostics toggle<cr>")
+map("n", "<leader>xd", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>")
+map("n", "<leader>xq", "<cmd>Trouble qflist toggle<cr>")
+map("n", "<leader>xl", "<cmd>Trouble loclist toggle<cr>")
+map("n", "gR", "<cmd>Trouble lsp_references toggle<cr>")

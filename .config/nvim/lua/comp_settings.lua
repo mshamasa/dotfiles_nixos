@@ -21,17 +21,43 @@ cmp.setup({
 	sources = cmp.config.sources({
 		{ name = "nvim_lsp", max_item_count = 10 },
 		{ name = "luasnip" }, -- For luasnip users.
+		{ name = "path" },
 	}, {
 		{ name = "buffer", keyword_length = 3 },
 	}),
 	formatting = {
 		-- Youtube: How to set up nice formatting for your sources.
 		format = lspkind.cmp_format({
-			with_text = true,
+			-- icon before the kind's name, e.g. "󰊕 Function"
+			before = function(_, item)
+				local icon = lspkind.symbol_map[item.kind]
+				if icon then
+					item.kind = icon .. " " .. item.kind
+				end
+				return item
+			end,
 			menu = {
 				buffer = "[buf]",
 				nvim_lsp = "[LSP]",
+				path = "[path]",
 			},
 		}),
 	},
+})
+
+-- completion in the command line: words from the buffer when searching, paths and commands after ':'
+cmp.setup.cmdline({ "/", "?" }, {
+	mapping = cmp.mapping.preset.cmdline(),
+	sources = {
+		{ name = "buffer" },
+	},
+})
+cmp.setup.cmdline(":", {
+	mapping = cmp.mapping.preset.cmdline(),
+	sources = cmp.config.sources({
+		{ name = "path" },
+	}, {
+		{ name = "cmdline" },
+	}),
+	matching = { disallow_symbol_nonprefix_matching = false },
 })

@@ -24,5 +24,10 @@ vim.opt.completeopt = { "menu", "menuone", "noselect" }
 vim.opt.cmdheight = 2
 vim.opt.shortmess:append("c")
 vim.opt.colorcolumn = "80"
-vim.api.nvim_set_hl(0, "ColorColumn", { ctermbg = 0, bg = "lightgrey" })
+-- set after every colorscheme load, which would otherwise reset it
+vim.api.nvim_create_autocmd("ColorScheme", {
+	callback = function()
+		vim.api.nvim_set_hl(0, "ColorColumn", { ctermbg = 0, bg = "black" })
+	end,
+})
 vim.opt.background = "dark"

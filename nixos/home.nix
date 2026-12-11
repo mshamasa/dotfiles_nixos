@@ -49,6 +49,8 @@
     pgcli
     # llama server for local llms (vulkan build so it runs on the radeon igpu)
     llama-cpp-vulkan
+    # nvim-treesitter builds its parsers with these
+    tree-sitter
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage

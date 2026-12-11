@@ -3,7 +3,7 @@ vim.g.mapleader = " "
 
 -- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not (vim.uv or vim.loop).fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
 	vim.fn.system({
 		"git",
 		"clone",
@@ -24,6 +24,7 @@ require("formatter")
 require("lsp_settings")
 require("other_settings")
 require("telescope_settings")
+require("treesitter_settings")
 
 vim.g.NERDTreeGitStatusWithFlags = 1
 vim.g.NERDTreeShowHidden = 1

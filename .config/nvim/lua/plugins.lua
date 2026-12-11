@@ -15,7 +15,6 @@ return {
 	{ "catppuccin/nvim", name = "catppuccin" },
 
 	-- telescope
-	"nvim-lua/popup.nvim",
 	"nvim-lua/plenary.nvim",
 	"nvim-telescope/telescope.nvim",
 	{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
