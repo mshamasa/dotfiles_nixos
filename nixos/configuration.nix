@@ -79,17 +79,24 @@
     ];
   };
 
-  programs.mango.enable = true;
-  programs.fish.enable = true;
-  # installs neovim and sets EDITOR/VISUAL=nvim (overrides the nano default)
-  programs.neovim = {
-    enable = true;
-    defaultEditor = true;
+  programs = {
+    mango.enable = true;
+    fish.enable = true;
+    # installs neovim and sets EDITOR/VISUAL=nvim (overrides the nano default)
+    neovim = {
+      enable = true;
+      defaultEditor = true;
+    };
+    # needed for expo dev work
+    nix-ld.enable = true;
+    # start ssh agent
+    ssh.startAgent = true;
+
+    # setup steam
+    steam.enable = true;
+    gamemode.enable = true;
+    gamescope.enable = true;
   };
-  # needed for expo dev work
-  programs.nix-ld.enable = true;
-  # start ssh agent
-  programs.ssh.startAgent = true;
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
