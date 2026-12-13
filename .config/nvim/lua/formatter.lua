@@ -23,7 +23,7 @@ require("conform").setup({
 		typescript = { "biome", "prettier", stop_after_first = true },
 		typescriptreact = { "biome", "prettier", stop_after_first = true },
 		yaml = { "prettier", stop_after_first = true },
-		python = { "isort", "black" },
+		python = { "ruff_organize_imports", "ruff_format" },
 		zig = { "zigfmt" },
 		lua = { "stylua" },
 		nix = { "nixfmt" },

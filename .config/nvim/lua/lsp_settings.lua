@@ -111,3 +111,28 @@ vim.lsp.config("zls", {
 })
 
 vim.lsp.enable("zls")
+
+-- ruff and basedpyright come from each project's dev shell, not from NixOS.
+vim.lsp.config("basedpyright", {
+	capabilities = capabilities,
+	on_attach = on_attach,
+	settings = {
+		basedpyright = {
+			-- ruff sorts imports
+			disableOrganizeImports = true,
+		},
+	},
+})
+
+vim.lsp.enable("basedpyright")
+
+vim.lsp.config("ruff", {
+	capabilities = capabilities,
+	on_attach = function(client, bufnr)
+		on_attach(client, bufnr)
+		-- basedpyright gives the hover; two popups for one K is noise
+		client.server_capabilities.hoverProvider = false
+	end,
+})
+
+vim.lsp.enable("ruff")
