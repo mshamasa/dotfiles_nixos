@@ -86,7 +86,8 @@
     # Written to ~/.config/mango/autostart.sh; the module adds the exec-once line.
     autostart_sh = ''
       waybar >/dev/null 2>&1 &
-      swaybg -i ${./walls/chaos.png} -m fill &
+      # Random wallpaper from walls/ on every login
+      swaybg -i "$(shuf -n 1 -e ${./walls}/*)" -m fill &
     '';
   };
 }
