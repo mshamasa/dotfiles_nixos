@@ -5,7 +5,7 @@
     enable = true;
     settings.startup.quiet = true;
     # must match the model id in ~/.omp/agent/models.yml
-    settings.modelRoles.default = "llama.cpp/unsloth/Qwen3.8-27B-GGUF:Q4_K_M";
+    # settings.modelRoles.default = "llama.cpp/unsloth/Qwen3.8-27B-GGUF:Q4_K_M";
     # config.yml is overwritten on every activation; without this omp
     # forgets the setup wizard was completed and shows it again
     settings.setupVersion = 2;
